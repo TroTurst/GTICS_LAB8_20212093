@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Productos</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div class="container mt-5">
+    <h1 class="text-center mb-4">Gestión de Productos</h1>
+
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5>Prodcutos</h5>
+        </div>
+        <div class="card-body">
+            <form th:action="@{/buscar}" method="post" class="row g-3">
+                <div class="col-auto">
+                    <label for="productId" class="form-label">ID del Producto:</label>
+                </div>
+                <div class="col-auto">
+                    <input type="text" class="form-control" id="productId" name="productId"
+                           placeholder="Ingrese el ID" required>
+                </div>
+                <div class="col-auto">
+                    <button type="submit" class="btn btn-primary">Buscar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Aqui colocare los mensajes de error, el enunciado los pide -->
+    <div th:if="${errorMessage}" class="alert alert-danger alert-dismissible fade show" role="alert">
+        <span th:text="${errorMessage}"></span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+
+    <div th:if="${successMessage}" class="alert alert-success alert-dismissible fade show" role="alert">
+        <span th:text="${successMessage}"></span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+
+    <div th:if="${productoEncontrado}" class="card mb-4">
+        <div class="card-header bg-info text-white">
+            <h5>Detalle del Producto</h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <p><strong>ID:</strong> <span th:text="${productoEncontrado.productId}"></span></p>
+                    <p><strong>Nombre:</strong> <span th:text="${productoEncontrado.productName}"></span></p>
+                    <p><strong>Cantidad por Unidad:</strong> <span th:text="${productoEncontrado.quantityPerUnit}"></span></p>
+                    <p><strong>Precio Unitario:</strong> $<span th:text="${productoEncontrado.unitPrice}"></span></p>
+                </div>
+                <div class="col-md-6">
+                    <p><strong>Unidades en Stock:</strong> <span th:text="${productoEncontrado.unitsInStock}"></span></p>
+                    <p><strong>Unidades en Orden:</strong> <span th:text="${productoEncontrado.unitsOnOrder}"></span></p>
+                    <p><strong>Nivel de Reorden:</strong> <span th:text="${productoEncontrado.reorderLevel}"></span></p>
+                    <p><strong>Descontinuado:</strong>
+                        <span th:if="${productoEncontrado.discontinued}" class="badge bg-danger">Sí</span>
+                        <span th:unless="${productoEncontrado.discontinued}" class="badge bg-success">No</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div th:if="${mostrarTabla}">
+        <h3 class="mb-3">Lista de Productos</h3>
+        <div class="table-responsive">
+            <table class="table table-striped table-hover">
+                <thead class="table-primary">
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Cantidad por Unidad</th>
+                    <th>Precio</th>
+                    <th>Stock</th>
+                    <th>En Orden</th>
+                    <th>Nivel Reorden</th>
+                    <th>Descontinuado</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="producto : ${productos}">
+                    <td th:text="${producto.productId}"></td>
+                    <td th:text="${producto.productName}"></td>
+                    <td th:text="${producto.quantityPerUnit}"></td>
+                    <td>$<span th:text="${producto.unitPrice}"></span></td>
+                    <td th:text="${producto.unitsInStock}"></td>
+                    <td th:text="${producto.unitsOnOrder}"></td>
+                    <td th:text="${producto.reorderLevel}"></td>
+                    <td>
+                        <span th:if="${producto.discontinued}" class="badge bg-danger">Sí</span>
+                        <span th:unless="${producto.discontinued}" class="badge bg-success">No</span>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div th:if="${error}" class="alert alert-danger" role="alert">
+        <strong>Error de Conexión:</strong> <span th:text="${error}"></span>
+    </div>
+
+    <div class="text-center mt-4 mb-4">
+        <a th:href="@{/}" class="btn btn-secondary">Recargar Productos</a>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
